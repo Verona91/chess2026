@@ -22,13 +22,12 @@ public class Piece {
             if (this.img == null) {
                 this.img = ImageIO.read(new File(System.getProperty("user.dir")+img_file));
             }
-          } catch (IOException e) {
+        } catch (IOException e) {
             System.out.println("File not found: " + e.getMessage());
-          }
+        }
+    
     }
     
-    
-
     
     public boolean getColor() {
         return color;
@@ -50,7 +49,8 @@ public class Piece {
     //return a list of every square that is "controlled" by this piece. A square is controlled
     //if the piece capture into it legally.
     public ArrayList<Square> getControlledSquares(Square[][] board, Square start) {
-     return null;
+
+        return null;
     }
     
 
@@ -60,7 +60,56 @@ public class Piece {
     //returns an arraylist of squares which are legal to move to
     //please note that your piece must have some sort of logic. Just being able to move to every square on the board is not
     //going to score any points.
+    
+    // start.getRow(), start.getCol()
+
+    // lista de los cuadrados a los que te puedes ir con la ficha:
+    // diagonal: si esta en un cuadrado blanco, solo sepuede mover por las blancas. Lo mismo con los negros
+    // (abajo derecha) sumas 1 tanto al index de la columna como la row. 
+    // (abajo izquierda) col -1, row + 1
+    // (arriba derecha) col +1, row - 1
+
+    // (arriba izquierda) col -1, row -1
+    // (recto: veritcal) si la columna es even o no. (horizontal) si la row es even o no.
     public ArrayList<Square> getLegalMoves(Board b, Square start){
-    	return null;
+
+        ArrayList<Square> moves = new ArrayList<>();
+
+            //try to go up
+            int row = start.getRow();
+            while(row >=0 ){
+                if(!b.getSquareArray()[row][start.getCol()].isOccupied()){
+                    Square up1 = b.getSquareArray()[row][start.getCol()];
+                    moves.add(b.getSquareArray()[row][start.getCol()]);
+                }
+                else{
+                    if(b.getSquareArray()[row][start.getCol()].getOccupyingPiece().getColor()!= color){
+                        moves.add(b.getSquareArray()[row][start.getCol()]);
+                    }
+                    break;
+                }
+                row--;
+            }
+            /* 
+            for(int col = start.getCol(); col < 8; col++){
+                for(int row = start.getRow(); row < 8; row++) {
+                      if((start.getCol() < 7) && (start.getRow() < 7))  {
+                Square right = b.getSquareArray()[start.getRow()][col];
+                Square left = b.getSquareArray()[start.getRow()][-col];
+                Square down = b.getSquareArray()[row][start.getCol()];
+
+                moves.add(right);
+                moves.add(down);
+                moves.add(left);
+                }
+            }
+            */
+            
+            //if(right.getOccupyingPiece().getColor() != color) {      // solo para saber si la ficha de esa casilla es de tu equipo
+           
+            
+        
+        return moves;
     }
+
 }

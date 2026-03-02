@@ -67,9 +67,25 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
      
       //for (.....)  
 //        	populate the board with squares here. Note that the board is composed of 64 squares alternating from 
-//        	white to black.
-        
-        
+//        	white to black. 8 x 8
+// for each square you create you HAVE to do "this.add(<your neww square>)"
+        for(int row = 0; row < board.length; row++) {
+            for(int col = 0; col < board[0].length; col++) {
+                if(col % 2 == 0) {
+                    if(row % 2 ==0) {
+                        this.add(board[row][col] = new Square(this, true, row, col));
+                    } else {
+                        this.add(board[row][col] = new Square(this, false, row, col));
+                    }
+                } else {
+                    if(row % 2 ==0) {
+                        this.add(board[row][col] = new Square(this, false, row, col));
+                    } else {
+                        this.add(board[row][col] = new Square(this, true, row, col));
+                    }
+                }
+            }
+        }
         initializePieces();
         
 
@@ -88,7 +104,7 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
 	//it's up to you how you wish to arrange your pieces.
     void initializePieces() {
     	
-    	// board[0][0].put(new Piece(true, path+ RESOURCES_WKING_PNG));
+    	board[3][4].put(new Piece(true, RESOURCES_WQUEEN_PNG));
         
 
     }
@@ -111,6 +127,7 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
 
     @Override
     public void paintComponent(Graphics g) {
+         
      Image backgroundImage = null; 
      URL imageUrl = null;
      if (currPiece != null) {
@@ -120,9 +137,7 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
      if (imageUrl != null) {
             // This is the cleanest way to get an AWT Image object from a URL
             backgroundImage = Toolkit.getDefaultToolkit().createImage(imageUrl);
-        } else {
-            System.err.println("Image resource not found. Check path: /src/main/java/com/example/Pictures/");
-        }
+        } 
     
 
         for (int x = 0; x < 8; x++) {
@@ -131,7 +146,7 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
                 if(sq == fromMoveSquare)
                 	 sq.setBorder(BorderFactory.createLineBorder(Color.blue));
                 sq.paintComponent(g);
-                System.out.println("Painting square at " + x + ", " + y);   
+              
                 
             }
         }
@@ -151,12 +166,23 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
 
         Square sq = (Square) this.getComponentAt(new Point(e.getX(), e.getY()));
 
+        for(Square[] row: board) {
+            for(Square s: row) {
+                s.setBorder(null);
+            }
+        }
+
         if (sq.isOccupied()) {
             currPiece = sq.getOccupyingPiece();
             fromMoveSquare = sq;
+            for(Square s: currPiece.getLegalMoves(this, sq)) {
+                s.setBorder(BorderFactory.createMatteBorder(4, 4, 4, 4, Color.RED));
+            }
+            
             if (currPiece.getColor() != whiteTurn)
                 return;
             sq.setDisplay(false);
+            
         }
         repaint();
     }
@@ -170,9 +196,14 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
         Square endSquare = (Square) this.getComponentAt(new Point(e.getX(), e.getY()));
         
         //using currPiece
-        
+        if(fromMoveSquare != null) {
+            if(currPiece != null && currPiece.getLegalMoves(this, fromMoveSquare).contains(endSquare)) {
+                endSquare.put(currPiece);
+                fromMoveSquare.removePiece();
+            }
+            fromMoveSquare.setDisplay(true);
+        }
        
-        fromMoveSquare.setDisplay(true);
         currPiece = null;
         repaint();
     }
