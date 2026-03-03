@@ -48,6 +48,15 @@ public class Piece {
     // TO BE IMPLEMENTED!
     //return a list of every square that is "controlled" by this piece. A square is controlled
     //if the piece capture into it legally.
+
+
+    // Returns a list of all squares that this piece controls (can capture into)
+
+    // Precondition: start is a square on the board containing this piece.
+    //               board is a valid 8x8 array representing the current board state.
+    // Postcondition: Returns an ArrayList of Squares that this piece controls,
+    //             including squares occupied by friendly pieces and stopping
+    //             at the first piece encountered in each direction.
     public ArrayList<Square> getControlledSquares(Square[][] board, Square start) {
         
         ArrayList<Square> controlled = new ArrayList<>();
@@ -134,6 +143,12 @@ public class Piece {
     //going to score any points.
     
 
+    
+    // Returns a list of all legal moves for this piece from the starting square.
+ 
+    // Precondition: start is a square on the board containing this piece.
+    // Postcondition: Returns an ArrayList of Squares that this piece can legally move to,
+    //               according to chess rules and considering other pieces on the board.
     public ArrayList<Square> getLegalMoves(Board b, Square start){
 
         ArrayList<Square> moves = new ArrayList<>();
