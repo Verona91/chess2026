@@ -49,8 +49,80 @@ public class Piece {
     //return a list of every square that is "controlled" by this piece. A square is controlled
     //if the piece capture into it legally.
     public ArrayList<Square> getControlledSquares(Square[][] board, Square start) {
+        
+        ArrayList<Square> controlled = new ArrayList<>();
 
-        return null;
+        // up
+        int row = start.getRow() - 1;
+        int col = start.getCol();
+        while(row >= 0){
+            controlled.add(board[row][col]);
+            if(board[row][col].isOccupied()) break;
+            row--;
+        }
+
+        // down
+        row = start.getRow() + 1;
+        while(row < 8){
+            controlled.add(board[row][col]);
+            if(board[row][col].isOccupied()) break;
+            row++;
+        }
+
+        // right
+        row = start.getRow();
+        col = start.getCol() + 1;
+        while(col < 8){
+            controlled.add(board[row][col]);
+            if(board[row][col].isOccupied()) break;
+            col++;
+        }
+
+        // left
+        col = start.getCol() - 1;
+        while(col >= 0){
+            controlled.add(board[row][col]);
+            if(board[row][col].isOccupied()) break;
+            col--;
+        }
+
+        // up-left
+        row = start.getRow() - 1;
+        col = start.getCol() - 1;
+        while(row >= 0 && col >= 0){
+            controlled.add(board[row][col]);
+            if(board[row][col].isOccupied()) break;
+            row--; col--;
+        }
+
+        // up-right
+        row = start.getRow() - 1;
+        col = start.getCol() + 1;
+        while(row >= 0 && col < 8){
+            controlled.add(board[row][col]);
+            if(board[row][col].isOccupied()) break;
+            row--; col++;
+        }
+
+        // down-left
+        row = start.getRow() + 1;
+        col = start.getCol() - 1;
+        while(row < 8 && col >= 0){
+            controlled.add(board[row][col]);
+            if(board[row][col].isOccupied()) break;
+            row++; col--;
+        }
+
+        // down-right
+        row = start.getRow() + 1;
+        col = start.getCol() + 1;
+        while(row < 8 && col < 8){
+            controlled.add(board[row][col]);
+            if(board[row][col].isOccupied()) break;
+            row++; col++;
+        }
+
+        return controlled;
     }
     
 
@@ -61,56 +133,131 @@ public class Piece {
     //please note that your piece must have some sort of logic. Just being able to move to every square on the board is not
     //going to score any points.
     
-    // start.getRow(), start.getCol()
 
     public ArrayList<Square> getLegalMoves(Board b, Square start){
 
         ArrayList<Square> moves = new ArrayList<>();
 
-            //try to go up
-            int row = start.getRow();
-            while(row >=0 ){
-                if(!b.getSquareArray()[row][start.getCol()].isOccupied()){
+        //try to go up
+        int row = start.getRow()-1;
+        while(row >=0){
+            if(!b.getSquareArray()[row][start.getCol()].isOccupied()){
+                moves.add(b.getSquareArray()[row][start.getCol()]);
+            } else {
+                if(b.getSquareArray()[row][start.getCol()].getOccupyingPiece().getColor()!= color){
                     moves.add(b.getSquareArray()[row][start.getCol()]);
                 }
-                else{
-                    if(b.getSquareArray()[row][start.getCol()].getOccupyingPiece().getColor()!= color){
-                        moves.add(b.getSquareArray()[row][start.getCol()]);
-                    }
-                    break;
-                }
+                break;
             }
+            row--;
+        }
 
-            int col = start.getCol();
-            while(col >= 0){
-                if(!b.getSquareArray()[start.getRow()][col].isOccupied()){
+        // try to go down
+        row = start.getRow() +1;
+        while(row < 8){
+            if(!b.getSquareArray()[row][start.getCol()].isOccupied()){
+                moves.add(b.getSquareArray()[row][start.getCol()]);
+            } else {
+                if(b.getSquareArray()[row][start.getCol()].getOccupyingPiece().getColor()!= color){
+                    moves.add(b.getSquareArray()[row][start.getCol()]);
+                }
+                break;
+            }
+            row++;
+        }
+
+        // try to go right
+        int col = start.getCol() +1;
+        while(col < 8){
+            if(!b.getSquareArray()[start.getRow()][col].isOccupied()){
+                moves.add(b.getSquareArray()[start.getRow()][col]);
+            } else {
+                if(b.getSquareArray()[start.getRow()][col].getOccupyingPiece().getColor()!= color){
                     moves.add(b.getSquareArray()[start.getRow()][col]);
-                } else {
-                    if(b.getSquareArray()[start.getRow()][col].getOccupyingPiece().getColor()!= color){
-                        moves.add(b.getSquareArray()[start.getRow()][col]);
-                    }
-                    break;
                 }
-                
+                break;
             }
+            col++;
+        }
 
-            /* 
-            for(int col = start.getCol(); col < 8; col++){
-                for(int row = start.getRow(); row < 8; row++) {
-                      if((start.getCol() < 7) && (start.getRow() < 7)) {
-                Square right = b.getSquareArray()[start.getRow()][col];
-                Square left = b.getSquareArray()[start.getRow()][-col];
-                Square down = b.getSquareArray()[row][start.getCol()];
-
-                moves.add(right);
-                moves.add(down);
-                moves.add(left);
+        // try to go left
+        col = start.getCol() -1;
+        while(col >= 0){
+            if(!b.getSquareArray()[start.getRow()][col].isOccupied()){
+                moves.add(b.getSquareArray()[start.getRow()][col]);
+            } else {
+                if(b.getSquareArray()[start.getRow()][col].getOccupyingPiece().getColor()!= color){
+                    moves.add(b.getSquareArray()[start.getRow()][col]);
                 }
+                break;
             }
-            */
+            col--;
+        }
+
+        // try to go up-left
+        col = start.getCol() -1;
+        row = start.getRow() -1;
+        while(row >= 0 && col >= 0){
+            if(!b.getSquareArray()[row][col].isOccupied()){
+                moves.add(b.getSquareArray()[row][col]);
+            } else {
+                if(b.getSquareArray()[row][col].getOccupyingPiece().getColor()!= color){
+                    moves.add(b.getSquareArray()[row][col]);
+                }
+                break;
+            }
+            col--;
+            row--;
+        }
+
+        // try to go down-right
+        col = start.getCol() +1;
+        row = start.getRow() +1;
+        while(row < 8 && col < 8){
+            if(!b.getSquareArray()[row][col].isOccupied()){
+                moves.add(b.getSquareArray()[row][col]);
+            } else {
+                if(b.getSquareArray()[row][col].getOccupyingPiece().getColor()!= color){
+                    moves.add(b.getSquareArray()[row][col]);
+                }
+                break;
+            }
+            col++;
+            row++;
+        }
+
+        // try to go up-right
+        col = start.getCol() +1;
+        row = start.getRow() -1;
+        while(row >= 0 && col < 8){
+            if(!b.getSquareArray()[row][col].isOccupied()){
+                moves.add(b.getSquareArray()[row][col]);
+            } else {
+                if(b.getSquareArray()[row][col].getOccupyingPiece().getColor()!= color){
+                    moves.add(b.getSquareArray()[row][col]);
+                }
+                break;
+            }
+            col++;
+            row--;
+        }
+
+        // try to go down-reft
+        col = start.getCol() -1;
+        row = start.getRow() +1;
+        while(row < 8 && col >= 0){
+            if(!b.getSquareArray()[row][col].isOccupied()){
+                moves.add(b.getSquareArray()[row][col]);
+            } else {
+                if(b.getSquareArray()[row][col].getOccupyingPiece().getColor()!= color){
+                    moves.add(b.getSquareArray()[row][col]);
+                }
+                break;
+            }
+            col--;
+            row++;
+        }
             
-            //if(right.getOccupyingPiece().getColor() != color) {      // solo para saber si la ficha de esa casilla es de tu equipo
-           
         return moves;
     }
 

@@ -104,9 +104,15 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
 	//it's up to you how you wish to arrange your pieces.
     void initializePieces() {
     	
-    	board[3][4].put(new Piece(true, RESOURCES_WQUEEN_PNG));
-        
-
+    	board[0][4].put(new Piece(true, RESOURCES_WQUEEN_PNG));
+        board[7][4].put(new Piece(false, RESOURCES_BQUEEN_PNG));
+        board[3][7].put(new Piece(true, RESOURCES_WKNIGHT_PNG));
+        /*
+    
+        board[0][3].put(new Piece(false, RESOURCES_BKING_PNG));
+        board[1][8].put(new Piece(false, RESOURCES_BPAWN_PNG));
+        board[6][5].put(new Piece(true, RESOURCES_WROOK_PNG));
+        */
     }
 
     public Square[][] getSquareArray() {
@@ -203,7 +209,7 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
             }
             fromMoveSquare.setDisplay(true);
         }
-       
+
         currPiece = null;
         repaint();
     }
