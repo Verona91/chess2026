@@ -104,9 +104,42 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
 	//it's up to you how you wish to arrange your pieces.
     void initializePieces() {
     	
-    	board[0][4].put(new Piece(true, RESOURCES_WQUEEN_PNG));
-        board[7][4].put(new Piece(false, RESOURCES_BQUEEN_PNG));
+        board[0][0].put(new Rook(false, RESOURCES_BROOK_PNG));
+        board[0][1].put(new Knight(false, RESOURCES_BKNIGHT_PNG));
+        board[0][2].put(new Bishop(false, RESOURCES_BBISHOP_PNG));
+        board[0][3].put(new King(false, RESOURCES_BKING_PNG));
+        board[0][4].put(new Queen(false, RESOURCES_BQUEEN_PNG));
+        board[0][5].put(new Bishop(false, RESOURCES_BBISHOP_PNG));
+        board[0][6].put(new Knight(false, RESOURCES_BKNIGHT_PNG));
+        board[0][7].put(new Rook(false, RESOURCES_BROOK_PNG));
         
+        board[1][0].put(new Pawn(false, RESOURCES_BPAWN_PNG));
+        board[1][1].put(new Pawn(false, RESOURCES_BPAWN_PNG));
+        board[1][2].put(new Pawn(false, RESOURCES_BPAWN_PNG));
+        board[1][3].put(new Pawn(false, RESOURCES_BPAWN_PNG));
+        board[1][4].put(new Pawn(false, RESOURCES_BPAWN_PNG));
+        board[1][5].put(new Pawn(false, RESOURCES_BPAWN_PNG));
+        board[1][6].put(new Pawn(false, RESOURCES_BPAWN_PNG));
+        board[1][7].put(new Pawn(false, RESOURCES_BPAWN_PNG));
+        
+
+        board[6][0].put(new Pawn(true, RESOURCES_WPAWN_PNG));
+        board[6][1].put(new Pawn(true, RESOURCES_WPAWN_PNG));
+        board[6][2].put(new Pawn(true, RESOURCES_WPAWN_PNG));
+        board[6][3].put(new Pawn(true, RESOURCES_WPAWN_PNG));
+        board[6][4].put(new Pawn(true, RESOURCES_WPAWN_PNG));
+        board[6][5].put(new Pawn(true, RESOURCES_WPAWN_PNG));
+        board[6][6].put(new Pawn(true, RESOURCES_WPAWN_PNG));
+        board[6][7].put(new Pawn(true, RESOURCES_WPAWN_PNG));
+        
+        board[7][0].put(new Rook(true, RESOURCES_WROOK_PNG));
+        board[7][1].put(new Knight(true, RESOURCES_WKNIGHT_PNG));
+        board[7][2].put(new Bishop(true, RESOURCES_WBISHOP_PNG));
+    	board[7][3].put(new King(true, RESOURCES_WKING_PNG));
+        board[7][4].put(new Queen(true, RESOURCES_WQUEEN_PNG));
+        board[7][5].put(new Bishop(true, RESOURCES_WBISHOP_PNG));
+        board[7][6].put(new Knight(true, RESOURCES_WKNIGHT_PNG));
+        board[7][7].put(new Rook(true, RESOURCES_WROOK_PNG));
     }
 
     public Square[][] getSquareArray() {
@@ -128,13 +161,12 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
     @Override
     public void paintComponent(Graphics g) {
          
-     Image backgroundImage = null; 
-     URL imageUrl = null;
-     if (currPiece != null) {
-      imageUrl = getClass().getResource("/src/main/java/com/example/"+currPiece.getImage());
-     }
-
-     if (imageUrl != null) {
+        Image backgroundImage = null; 
+        URL imageUrl = null;
+        if (currPiece != null) {
+            imageUrl = getClass().getResource("/src/main/java/com/example/"+currPiece.getImage());
+        }   
+        if (imageUrl != null) {
             // This is the cleanest way to get an AWT Image object from a URL
             backgroundImage = Toolkit.getDefaultToolkit().createImage(imageUrl);
         } 
@@ -144,7 +176,7 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
             for (int y = 0; y < 8; y++) {
                 Square sq = board[x][y];
                 if(sq == fromMoveSquare)
-                	 sq.setBorder(BorderFactory.createLineBorder(Color.blue));
+                	sq.setBorder(BorderFactory.createLineBorder(Color.blue));
                 sq.paintComponent(g);
               
                 
@@ -186,6 +218,70 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
         }
         repaint();
     }
+    
+
+    private boolean isInCheck(boolean color) {
+        
+        //precondition - the board is initialized and contains a king of either color. The boolean kingColor corresponds to the color of the king we wish to know the status of.
+        //postcondition - returns true of the king is in check and false otherwise.
+
+        ArrayList<Square> enemySquares  = new ArrayList<>();
+        Square kingSquare = null;
+
+        for (int row = 0; row < board.length; row++) {
+            for (int col = 0; col < board[0].length; col++) {
+
+                Square sq = board[row][col];
+
+                if (sq.isOccupied()) {
+
+                    Piece piece = sq.getOccupyingPiece();
+
+
+                    if (piece.getColor() != color) {
+                        enemySquares.add(sq);
+                    }
+                    if (piece instanceof King && piece.getColor() == color) {
+                        kingSquare = sq;
+                    }
+                }
+            }
+        }
+
+        for (Square enemySq : enemySquares) {
+
+            Piece enemy = enemySq.getOccupyingPiece();
+
+            ArrayList<Square> controlled = enemy.getControlledSquares(board, enemySq);
+
+            for (Square sq : controlled) {
+                if (sq == kingSquare) {
+                    return true;
+                }
+            }
+        }
+
+            
+    
+        /*
+        public function isInCheck (boolean assert lol) {
+            loop through the board. buscar todas las piecas enemigas
+
+                metelas en una arrayList a medida que las vas encontrando
+
+            getControlledSquares  function. esa funcion que te decia las piesas que dominas
+            loop though all the anemis
+
+            instanceof 
+         
+            variable instanceof name of Class --> te dice true or false
+
+            ver si estas siendo atacado.
+        }
+        */
+
+        return false;
+    }
 
     //TO BE IMPLEMENTED!
     //should move the piece to the desired location only if this is a legal move.
@@ -197,9 +293,18 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
         
         //using currPiece
         if(fromMoveSquare != null) {
-            if(currPiece != null && currPiece.getLegalMoves(this, fromMoveSquare).contains(endSquare)) {
+            if(currPiece != null && currPiece.getLegalMoves(this, fromMoveSquare).contains(endSquare) && currPiece.getColor() == whiteTurn) {
+                Piece captured = endSquare.getOccupyingPiece();
+
                 endSquare.put(currPiece);
                 fromMoveSquare.removePiece();
+
+                if(isInCheck(whiteTurn)) {
+                    fromMoveSquare.put(currPiece);
+                    endSquare.put(captured);
+                } else {
+                    whiteTurn = !whiteTurn;
+                }
             }
             fromMoveSquare.setDisplay(true);
         }
@@ -231,5 +336,4 @@ public class Board extends JPanel implements MouseListener, MouseMotionListener 
     @Override
     public void mouseExited(MouseEvent e) {
     }
-
 }
